@@ -1,0 +1,161 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * REM — hypnagogic pastel design system.
+ * Deep dusk plum base, lavender primary, blush + cream accents.
+ * All colors oklch. Fonts: Fraunces (display), Karla (body).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-blush: var(--blush);
+  --color-cream: var(--cream);
+  --color-lucid: var(--lucid);
+  --color-nightmare: var(--nightmare);
+  --color-gold: var(--gold);
+  --font-display: "Fraunces Variable", serif;
+  --font-body: "Karla Variable", sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* dusk plum base */
+  --background: oklch(0.26 0.055 300);
+  --foreground: oklch(0.93 0.035 65);
+  --card: oklch(0.31 0.055 298);
+  --card-foreground: oklch(0.93 0.035 65);
+  --popover: oklch(0.29 0.055 298);
+  --popover-foreground: oklch(0.93 0.035 65);
+
+  /* lavender */
+  --primary: oklch(0.66 0.11 296);
+  --primary-foreground: oklch(0.22 0.05 300);
+
+  --secondary: oklch(0.37 0.06 297);
+  --secondary-foreground: oklch(0.9 0.04 70);
+
+  --muted: oklch(0.33 0.05 298);
+  --muted-foreground: oklch(0.72 0.05 295);
+
+  /* blush */
+  --accent: oklch(0.85 0.06 20);
+  --accent-foreground: oklch(0.28 0.06 300);
+
+  --destructive: oklch(0.62 0.16 20);
+  --destructive-foreground: oklch(0.95 0.02 60);
+
+  --border: oklch(0.42 0.06 296 / 55%);
+  --input: oklch(0.42 0.06 296 / 55%);
+  --ring: oklch(0.66 0.11 296);
+
+  /* extra semantic tokens */
+  --blush: oklch(0.85 0.06 20);
+  --cream: oklch(0.94 0.045 70);
+  --lucid: oklch(0.8 0.09 200);
+  --nightmare: oklch(0.55 0.14 15);
+  --gold: oklch(0.82 0.11 85);
+
+  --gradient-dusk: radial-gradient(120% 90% at 50% 0%, oklch(0.34 0.08 310) 0%, oklch(0.26 0.055 300) 55%, oklch(0.21 0.05 290) 100%);
+  --gradient-dream: linear-gradient(135deg, oklch(0.66 0.11 296 / 25%), oklch(0.85 0.06 20 / 18%));
+  --gradient-card-glow: linear-gradient(180deg, oklch(0.35 0.06 298), oklch(0.3 0.055 298));
+  --shadow-dream: 0 12px 44px -12px oklch(0.15 0.05 295 / 70%), 0 0 0 1px oklch(0.66 0.11 296 / 12%);
+  --shadow-glow: 0 0 42px -8px oklch(0.66 0.11 296 / 45%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-body);
+  }
+
+  body {
+    background: var(--gradient-dusk);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+}
+
+@utility dream-card {
+  background: var(--gradient-card-glow);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-dream);
+}
+
+@utility dream-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility text-gradient-dream {
+  background: linear-gradient(100deg, var(--cream), var(--blush) 55%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@utility animate-drift {
+  animation: drift 6s ease-in-out infinite;
+}
+
+@utility animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@utility animate-shimmer-in {
+  animation: shimmer-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
